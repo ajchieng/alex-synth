@@ -1,0 +1,15 @@
+# build output
+/build/
+/build-*/
+/dist/
+
+# dependencies fetched by scripts/bootstrap.sh
+/JUCE/
+/clap-juce-extensions/
+
+# editors and the OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+compile_commands.json

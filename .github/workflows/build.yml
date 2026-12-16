@@ -1,0 +1,61 @@
+# Builds and tests Soliton on macOS, Windows and Linux.
+#
+# It runs only when started by hand (on GitHub: Actions > build > Run workflow), so pushing does
+# not use any Actions minutes. To build on every push and pull request as well, add `push:` and
+# `pull_request:` under `on:` below.
+#
+# The macOS job mirrors what scripts/build.sh does locally. The Windows and Linux jobs build the
+# VST3, CLAP and standalone targets; they have not been run yet, so expect to adjust them the
+# first time (most likely compiler warnings that only those toolchains raise).
+name: build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: macOS,   os: macos-14 }
+          - { name: Windows, os: windows-latest }
+          - { name: Linux,   os: ubuntu-22.04 }
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libasound2-dev libjack-jackd2-dev libfreetype6-dev libfontconfig1-dev \
+            libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev libxrandr-dev libxrender-dev \
+            libglu1-mesa-dev mesa-common-dev xvfb
+
+      - name: Dependencies
+        shell: bash
+        run: scripts/bootstrap.sh
+
+      - name: Configure
+        shell: bash
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSOLITON_UNIVERSAL=${{ runner.os == 'macOS' && 'ON' || 'OFF' }}
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Test
+        shell: bash
+        working-directory: build
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then xvfb-run -a ctest --output-on-failure -C Release
+          else ctest --output-on-failure -C Release; fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Soliton-${{ matrix.name }}
+          path: |
+            build/Soliton_artefacts/Release/**
+            !build/Soliton_artefacts/Release/**/*.a
+            !build/Soliton_artefacts/Release/**/*.lib

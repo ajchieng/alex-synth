@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soliton user manual</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0f1218; color: #d5dae3; font: 16px/1.6 -apple-system, "Inter", "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 56px 28px 96px; }
+h1 { font-size: 34px; letter-spacing: 0.02em; margin: 0 0 20px; color: #ffffff; }
+h2 { font-size: 23px; margin: 56px 0 12px; padding-top: 20px; border-top: 1px solid #252b36; color: #ffffff; }
+h3 { font-size: 17px; margin: 32px 0 8px; color: #ffffff; }
+p { margin: 12px 0; }
+a { color: #4fc3ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+strong { color: #ffffff; font-weight: 600; }
+code { font: 13.5px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: #1b202a; border-radius: 4px; padding: 2px 6px; color: #e6e9ef; }
+ul, ol { padding-left: 24px; margin: 12px 0; }
+li { margin: 5px 0; }
+table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 15px; }
+th { text-align: left; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #8b93a3; font-weight: 600; }
+th, td { padding: 8px 12px 8px 0; border-bottom: 1px solid #252b36; vertical-align: top; }
+td:first-child { white-space: nowrap; color: #ffffff; }
+nav ul { columns: 2; list-style: none; padding: 0; }
+@media (max-width: 640px) { nav ul { columns: 1; } td:first-child { white-space: normal; } }
+@media print { body { background: #ffffff; color: #111111; } h1, h2, h3, strong, td:first-child { color: #000000; } code { background: #eeeeee; color: #000000; } th, td, h2 { border-color: #cccccc; } a { color: #0057b8; } }
+</style>
+</head>
+<body>
+<main>
+<h1 id="soliton-user-manual">Soliton user manual</h1>
+<p>Soliton is a synthesizer with three oscillators that can each be a wavetable, a sample or a granular source, two filters, a drag-and-drop modulation system and eleven effects. It runs as an Audio Unit, VST3 and CLAP plug-in and as an application of its own.</p>
+<nav><ul><li><a href="#installing">Installing</a></li><li><a href="#a-first-sound">A first sound</a></li><li><a href="#the-window">The window</a></li><li><a href="#working-the-controls">Working the controls</a></li><li><a href="#oscillators">Oscillators</a></li><li><a href="#sub-and-noise">Sub and noise</a></li><li><a href="#filters">Filters</a></li><li><a href="#amp">Amp</a></li><li><a href="#envelopes">Envelopes</a></li><li><a href="#lfos">LFOs</a></li><li><a href="#modulation">Modulation</a></li><li><a href="#macros">Macros</a></li><li><a href="#arpeggiator">Arpeggiator</a></li><li><a href="#effects">Effects</a></li><li><a href="#voices-and-global-settings">Voices and global settings</a></li><li><a href="#presets">Presets</a></li><li><a href="#automation-and-midi">Automation and MIDI</a></li><li><a href="#the-standalone-application">The standalone application</a></li><li><a href="#keeping-the-processor-load-down">Keeping the processor load down</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li><li><a href="#files-and-folders">Files and folders</a></li><li><a href="#acknowledgements">Acknowledgements</a></li></ul></nav>
+<h2 id="installing">Installing</h2>
+<p>Soliton needs macOS 10.15 or later, on Apple silicon or Intel.</p>
+<p>Open <code>Soliton-&lt;version&gt;-macOS.pkg</code> and follow the installer. The Customize page lets you leave out formats you do not use:</p>
+<table><thead><tr><th>Choice</th><th>Installed to</th><th>For</th></tr></thead><tbody>
+<tr><td>Audio Unit</td><td><code>/Library/Audio/Plug-Ins/Components/Soliton.component</code></td><td>Logic Pro, GarageBand, MainStage</td></tr>
+<tr><td>VST3</td><td><code>/Library/Audio/Plug-Ins/VST3/Soliton.vst3</code></td><td>Ableton Live, Cubase, FL Studio, Studio One, Reaper, Bitwig Studio</td></tr>
+<tr><td>CLAP</td><td><code>/Library/Audio/Plug-Ins/CLAP/Soliton.clap</code></td><td>Bitwig Studio, Reaper, Studio One, FL Studio</td></tr>
+<tr><td>Standalone application</td><td><code>/Applications/Soliton.app</code></td><td>playing without a host</td></tr>
+</tbody></table>
+<p>Then start your host. Most hosts scan for new plug-ins when they start; Soliton appears among the instruments under the maker name <strong>Chieng</strong>.</p>
+<ul><li><strong>Logic Pro, GarageBand, MainStage</strong>: create a software instrument track, click the instrument slot and choose AU Instruments &gt; Chieng &gt; Soliton &gt; Stereo.</li><li><strong>Ableton Live</strong>: Plug-Ins &gt; VST3 &gt; Chieng in the browser. If it is missing, check that VST3 is switched on under Settings &gt; Plug-Ins and press Rescan.</li><li><strong>Other hosts</strong>: look under instruments, or run the host's plug-in scan.</li></ul>
+<p>To remove Soliton, delete the four items in the table. Your own presets, wavetables and samples are kept in a different place (<a href="#files-and-folders">Files and folders</a>) and stay.</p>
+<h2 id="a-first-sound">A first sound</h2>
+<ol><li>Click the preset name at the top to open the browser, pick a category on the left and click through a few presets. Double-click one, or press Esc, to close the browser.</li><li>Play. The four <strong>MACROS</strong> at the bottom right are the controls each preset's author thought you would reach for first.</li><li>Turn <strong>CUTOFF</strong> in FILTER 1. Drag up and down on any knob; hold Shift for fine steps.</li><li>Make it move: drag the <strong>LFO 1</strong> chip from the MODULATORS bar and drop it on CUTOFF. A coloured arc appears around the knob, and a small dot below it. Drag that dot up or down to set how far the LFO moves the cutoff.</li><li>Click <strong>SAVE</strong> to keep it.</li></ol>
+<p>To start from nothing, choose <strong>New sound</strong> from the <code>•••</code> menu, or load one of the presets in the Templates category.</p>
+<h2 id="the-window">The window</h2>
+<p><strong>The bar along the top</strong> holds, from left to right: the three page tabs (SYNTH, EFFECTS, MATRIX), the preset arrows and name, SAVE, the <code>•••</code> menu, the undo and redo arrows, an oscilloscope, the output meter, the number of voices sounding, the processor load, and the MASTER volume.</p>
+<p>The <code>•••</code> menu has: New sound, Save preset, Undo, Redo, Import preset, Export preset, Open preset folder, Window size, MIDI controllers, Stop all notes, User manual (this text, opened in your browser), Licences (of the third-party software Soliton is built with), and About.</p>
+<p><strong>SYNTH</strong> is where a sound is built. Top row: oscillators A, B and C. Middle row: sub oscillator and noise, the two filters, the amp. Then the MODULATORS bar. Bottom row: envelopes, LFOs, macros and the arpeggiator.</p>
+<p><strong>EFFECTS</strong> shows the eleven effects as a stack of strips, in the order the sound passes through them.</p>
+<p><strong>MATRIX</strong> lists every modulation route in one table, and holds the settings that apply to the whole sound: quality, limiter, tuning, MPE, and the author and notes of the preset.</p>
+<p><strong>The strip along the bottom</strong> has the voice settings and a keyboard you can click.</p>
+<p>The window can be resized by dragging its bottom right corner, or to a fixed size with <code>•••</code> &gt; Window size (75 % to 200 %). A size picked from the menu is also the size new Soliton windows open at from then on.</p>
+<h2 id="working-the-controls">Working the controls</h2>
+<table><thead><tr><th>To</th><th>Do this</th></tr></thead><tbody>
+<tr><td>Change a value</td><td>Drag up or down, or use the scroll wheel</td></tr>
+<tr><td>Change it in fine steps</td><td>Hold Shift while dragging or scrolling</td></tr>
+<tr><td>Reset to the default</td><td>Double-click, or Cmd-click</td></tr>
+<tr><td>Type a value</td><td>Alt-click (Option-click), or right-click &gt; Enter value</td></tr>
+<tr><td>See everything a control offers</td><td>Right-click</td></tr>
+<tr><td>Modulate a knob</td><td>Drag a chip from the MODULATORS bar onto it</td></tr>
+<tr><td>Set the modulation depth</td><td>Drag the small coloured dot under the knob</td></tr>
+<tr><td>Remove a modulation</td><td>Double-click that dot</td></tr>
+<tr><td>Take back a change</td><td>The undo arrow in the top bar: see <a href="#undo-and-redo">Undo and redo</a></td></tr>
+<tr><td>Move it from a MIDI controller</td><td>Right-click &gt; Learn MIDI controller, then move the knob or fader: see <a href="#midi-learn">MIDI learn</a></td></tr>
+</tbody></table>
+<p>Typed values understand units: <code>440</code>, <code>1.2k</code>, <code>250 ms</code>, <code>-6</code>, <code>C3</code>, <code>30 L</code>.</p>
+<p>Number boxes (OCT, SEMI, VOICES and so on) work like knobs: drag, scroll, or double-click to reset. Boxes with a small arrow open a list; the scroll wheel steps through it.</p>
+<p>Where the host supports it, the right-click menu of a control has a <strong>Host</strong> entry with the host's own commands for that parameter, such as automation or controller assignment.</p>
+<p>While a knob is being modulated, a white dot on its ring shows where the value is right now.</p>
+<h3 id="undo-and-redo">Undo and redo</h3>
+<p>The two curved arrows in the top bar take back the last change and bring it back again. Hold the pointer over one to see what it would act on ("Undo: Filter 1 Cutoff"); a note at the bottom of the window says what was undone, since the change may be on another page. The same two commands are in the <code>•••</code> menu. Soliton remembers the last 100 steps.</p>
+<p>A step is one action: one drag of a knob, one drag of a modulation depth or of a point in an LFO shape, one choice from a list, one sample or wavetable loaded. Undo covers every part of a sound: controls, modulation routes, LFO shapes, the order of the effects, macro names, wavetables and samples. It also covers loading a preset. If you step to another preset by accident, undo brings back the sound you were working on, unsaved changes included; and because looking through several presets in a row counts as one step, a single undo takes you back to where you started.</p>
+<p>Not part of it: automation played by the host, and the things that do not belong to a sound, such as the window size, MIDI controller assignments and the preset files on disk (undo does not un-save or un-delete a preset). The history belongs to the plug-in while it is open in a project; it starts empty when the project is loaded again.</p>
+<p>In a host, the keyboard shortcuts for undo are the host's and act on the host's own history. In the standalone application Cmd-Z and Shift-Cmd-Z are Soliton's undo and redo.</p>
+<h2 id="oscillators">Oscillators</h2>
+<p>There are three identical oscillators, A, B and C. Each has a power button in its title, and the tabs next to it choose what kind of sound source it is:</p>
+<ul><li><strong>WAVE</strong>: a wavetable, a set of single-cycle waveforms you can move through.</li><li><strong>SAMPLE</strong>: a recording, played back at the pitch of the key.</li><li><strong>GRAIN</strong>: the same recording broken into small overlapping grains, which lets you stretch, freeze and smear it.</li></ul>
+<p>The box to the right of the tabs shows the wavetable or sample in use. Click it for the full list, or step through with the arrows. The picture below shows the current waveform (and, for samples, the play position and loop). Drag across the picture to move through the wavetable or sample. For a wavetable, EDIT in the corner of the picture opens <a href="#the-wavetable-editor">the wavetable editor</a>.</p>
+<h3 id="controls-every-oscillator-has">Controls every oscillator has</h3>
+<table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody>
+<tr><td>OCT, SEMI</td><td>Pitch in octaves and semitones</td></tr>
+<tr><td>FINE</td><td>Fine tuning, ±100 cents</td></tr>
+<tr><td>PITCH</td><td>A continuous pitch offset of ±48 semitones. This is the one to modulate for pitch sweeps and vibrato</td></tr>
+<tr><td>LEVEL, PAN</td><td>Volume and stereo position</td></tr>
+<tr><td>F1 / F2</td><td>Which filter the oscillator feeds: fully left is filter 1, fully right is filter 2, between is both</td></tr>
+<tr><td>KEY</td><td>Key tracking. Switch it off and the oscillator plays the same pitch (C3) on every key, for drums, drones and effects</td></tr>
+<tr><td>UNISON</td><td>Number of stacked copies, 1 to 16</td></tr>
+<tr><td>DETUNE</td><td>How far the unison copies are spread in pitch</td></tr>
+<tr><td>X-MOD, MODE, FROM</td><td>Modulation by another source: see below</td></tr>
+</tbody></table>
+<h3 id="wavetable">Wavetable</h3>
+<table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody>
+<tr><td>POSITION</td><td>Where in the wavetable you are. Modulating this is the classic wavetable sound</td></tr>
+<tr><td>WARP MODE, WARP</td><td>Reshapes the waveform: see the list below</td></tr>
+<tr><td>PHASE</td><td>Where in its cycle the wave starts on each note</td></tr>
+<tr><td>RANDOM</td><td>How much that start point varies from note to note. 0 % gives every note the same attack; 100 % gives a free-running feel</td></tr>
+<tr><td>BLEND</td><td>Level of the detuned unison copies against the centre one</td></tr>
+<tr><td>WIDTH</td><td>Stereo spread of the unison copies</td></tr>
+</tbody></table>
+<p>Warp modes:</p>
+<ul><li><strong>Sync, Sync Smooth</strong>: the wave restarts inside each cycle, like oscillator hard sync; Smooth softens the edge where it restarts.</li><li><strong>Bend +, Bend -, Bend +/-</strong>: pushes the wave towards the start or the end of the cycle.</li><li><strong>PWM</strong>: squeezes the wave into part of the cycle, like pulse width modulation.</li><li><strong>Asym</strong>: stretches one half of the cycle and shrinks the other.</li><li><strong>Mirror</strong>: plays the wave forwards, then backwards.</li><li><strong>Flip</strong>: turns part of the cycle upside down.</li><li><strong>Quantize</strong>: reduces the wave to steps, for a digital edge.</li></ul>
+<p>There are 63 wavetables built in. To use your own, choose <strong>Import wavetable</strong> from the list, or drop a file onto the oscillator's picture. Soliton reads:</p>
+<ul><li>files made for Serum and other synthesizers that mark their frame length in the file,</li><li>audio files made of 2048-sample cycles one after another (up to 256 of them),</li><li>any short audio file, which is taken as one single cycle.</li></ul>
+<p>An imported wavetable is stored inside the preset, so a preset that uses it works on any computer. When you import through the list, a copy of the file is also kept in your Wavetables folder, so it is in the list next time.</p>
+<h3 id="the-wavetable-editor">The wavetable editor</h3>
+<p>To draw a wavetable of your own, or to reshape one that is there, click <strong>EDIT</strong> in the corner of the oscillator's picture (double-clicking the picture, or <strong>Edit this wavetable</strong> in the list, does the same). <strong>Draw a new wavetable</strong> in the list starts from a single sine wave instead of the oscillator's table.</p>
+<p>The editor opens over the window and leaves the keyboard at the bottom free, so you can play while you work. Nothing in your sound changes until you press APPLY.</p>
+<table><thead><tr><th>Part</th><th>What it is for</th></tr></thead><tbody>
+<tr><td>The large picture</td><td>The frame you are editing. Draw in it with the mouse; hold Shift to draw in steps</td></tr>
+<tr><td>SHAPE</td><td>Replaces the frame with a sine, triangle, saw, square or pulse wave. CLEAR empties it</td></tr>
+<tr><td>FRAME</td><td>NORMALIZE brings the frame to full level and centres it. SMOOTH takes some of the edge off. INVERT turns it upside down. REVERSE plays it backwards</td></tr>
+<tr><td>HARMONICS</td><td>The first 64 harmonics of the frame as bars; the first is the fundamental. Drag a bar to set how much of that harmonic there is (the bottom is none at all), or sweep across several</td></tr>
+<tr><td>FRAMES</td><td>The whole table. Click a frame to edit it; the left and right arrow keys step through them. DUPLICATE adds a copy after the selected frame, DELETE takes it out, and the two arrows move it earlier or later. A table has up to 256 frames</td></tr>
+<tr><td>MORPH</td><td>Spreads the frames there are over 8 to 256 frames and fills in the ones between. *Crossfade* fades each frame into the next. *Blend the harmonics* moves the level and phase of every harmonic separately, which keeps the level up where two frames are very different</td></tr>
+<tr><td>HEAR</td><td>What the oscillator plays while the editor is open. THIS FRAME is the frame you are editing on its own. WHOLE TABLE is the table as the sound will use it, POSITION and its modulation included</td></tr>
+<tr><td>The arrows at the top right</td><td>Undo and redo for what you do in the editor. Cmd-Z and Shift-Cmd-Z do the same, except while you are typing in the NAME box, where they work on the name</td></tr>
+</tbody></table>
+<p>A quick way to a moving wavetable: draw or pick two or three frames that differ, then MORPH to 64 frames and modulate POSITION.</p>
+<p>When you are done:</p>
+<ul><li><strong>APPLY</strong> gives the wavetable to the oscillator, under the name in the NAME box, and closes the editor. The table is kept inside the preset like an imported one. It is brought to full level as a whole, so how tall you drew does not matter, only the shapes and the level of one frame next to another. If another oscillator of the sound plays a table of the same name, it gets the new one too. One undo in the top bar takes the whole edit back.</li><li><strong>SAVE AS FILE</strong> writes the table as a WAV file into your Wavetables folder, where it appears in every oscillator's list under User, ready for other sounds. The file has 2048 samples per frame, a form other wavetable synthesizers read as well. Saving does not close the editor.</li><li><strong>CANCEL</strong>, the cross or Esc closes the editor and leaves the sound as it was. If you have changed something it asks once more (DISCARD?).</li></ul>
+<p>If the sound is replaced while the editor is open (the host loads another state, for example), the editor closes.</p>
+<h3 id="sample">Sample</h3>
+<table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody>
+<tr><td>START</td><td>Where playback begins</td></tr>
+<tr><td>Loop mode</td><td>One Shot plays once; Loop repeats the loop; Ping Pong plays the loop forwards and backwards</td></tr>
+<tr><td>L START, L END</td><td>The loop's start and end</td></tr>
+<tr><td>X-FADE</td><td>Cross-fade at the loop point, to hide the seam</td></tr>
+<tr><td>REVERSE</td><td>Plays backwards</td></tr>
+<tr><td>ROOT</td><td>The key at which the sample plays at its original pitch</td></tr>
+<tr><td>BLEND, WIDTH</td><td>As for wavetables, when UNISON is above 1</td></tr>
+</tbody></table>
+<p>There are 24 samples built in. To use your own, choose <strong>Load sample</strong> from the list or drop an audio file onto the oscillator's picture. WAV, AIFF, FLAC and Ogg Vorbis files are accepted, and on a Mac also CAF, AAC (<code>.m4a</code>) and MP3. Only the first 90 seconds of a longer file are used. ROOT is set from the file's own root-note information if it has any, or from a note name in the file name (<code>Pad C3.wav</code>, <code>bass_F#1.aif</code>), where C3 is middle C.</p>
+<p>A sample is not copied into the preset: the preset remembers where the file is. If you move or delete the file, the oscillator is silent and its name turns red. Keeping samples in your Samples folder (<a href="#files-and-folders">Files and folders</a>) makes them appear in the list and keeps them in one place.</p>
+<h3 id="granular">Granular</h3>
+<table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody>
+<tr><td>POSITION</td><td>Where in the sample the grains are taken from</td></tr>
+<tr><td>SIZE</td><td>Length of each grain, 5 ms to 1 s</td></tr>
+<tr><td>DENSITY</td><td>Grains per second</td></tr>
+<tr><td>SPRAY</td><td>Random scatter of the position, for a wider, blurrier sound</td></tr>
+<tr><td>PITCH RND</td><td>Random detuning of each grain</td></tr>
+<tr><td>SCAN</td><td>Speed at which the position moves by itself. 0 freezes the sound; 1x is original speed; negative runs backwards</td></tr>
+<tr><td>SHAPE</td><td>Where each grain is loudest. Low values start sharply and fade out, for a plucked, percussive grain; the middle is even; high values swell and stop, like a reversed sound</td></tr>
+<tr><td>WIDTH</td><td>Random stereo position of each grain</td></tr>
+<tr><td>REVERSE</td><td>Share of the grains that play backwards</td></tr>
+<tr><td>ROOT</td><td>The key at which the grains play at original pitch</td></tr>
+</tbody></table>
+<p>Short grains at high density sound smooth and pitched; long grains at low density let you hear the pieces.</p>
+<h3 id="cross-modulation">Cross modulation</h3>
+<p><strong>X-MOD</strong> lets another source shape this oscillator. <strong>FROM</strong> chooses the source (another oscillator, the sub or the noise) and <strong>MODE</strong> how:</p>
+<ul><li><strong>FM</strong>: the source bends this oscillator's phase. Bell, metal and growl sounds. Needs this oscillator to be a wavetable.</li><li><strong>AM</strong>: the source changes this oscillator's volume at audio rate; adds sidebands.</li><li><strong>RM</strong>: ring modulation; like AM, but the original pitch disappears.</li></ul>
+<p>The source has to be switched on, but it does not need to be audible: set its LEVEL to 0 and it still modulates. Choosing the oscillator itself as the source of FM gives feedback, which runs from a mild sharpening to noise.</p>
+<h2 id="sub-and-noise">Sub and noise</h2>
+<p><strong>SUB</strong> is a simple oscillator from four octaves below the key to two above it: sine, triangle, saw, square or pulse. <strong>NOISE</strong> has six kinds (white, pink, brown, blue, crackle, digital), a COLOR control that tilts it darker or brighter, and a stereo WIDTH.</p>
+<p>Both have F1 / F2 like the oscillators, and <strong>DIRECT</strong>, which sends them past both filters straight to the amp. A sub bass that stays solid while the filter sweeps the rest is the usual reason.</p>
+<h2 id="filters">Filters</h2>
+<p>Two filters, each with a power button. The picture shows the response; drag in it to change cutoff (left and right) and resonance (up and down).</p>
+<table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Type</td><td>See the table below</td></tr>
+<tr><td>CUTOFF</td><td>The frequency the filter works at</td></tr>
+<tr><td>RES</td><td>Resonance: emphasis at the cutoff</td></tr>
+<tr><td>DRIVE</td><td>Overdrives the signal going into the filter</td></tr>
+<tr><td>MORPH</td><td>An extra control for the Peak, Morph, Comb, Formant and Phaser types: see the table. It is dimmed when the type does not use it</td></tr>
+<tr><td>KEY TRK</td><td>How much the cutoff follows the keyboard. +100 % keeps the tone the same across the keys</td></tr>
+<tr><td>MIX</td><td>Blend of filtered and unfiltered sound</td></tr>
+<tr><td>LEVEL</td><td>Output level, to make up for what filtering or driving changed</td></tr>
+<tr><td>PAN</td><td>Stereo position of this filter's output</td></tr>
+</tbody></table>
+<table><thead><tr><th>Type</th><th>What it is</th></tr></thead><tbody>
+<tr><td>LP 12, LP 24</td><td>Low-pass: removes what is above the cutoff, gently or steeply</td></tr>
+<tr><td>HP 12, HP 24</td><td>High-pass: removes what is below</td></tr>
+<tr><td>BP 12, BP 24</td><td>Band-pass: keeps a band around the cutoff</td></tr>
+<tr><td>Notch</td><td>Removes a band around the cutoff</td></tr>
+<tr><td>Peak</td><td>Boosts or cuts a band around the cutoff. MORPH sets how much: a boost of up to 18 dB at the left, nothing in the middle, a cut at the right</td></tr>
+<tr><td>Morph 12, Morph 24</td><td>MORPH moves smoothly from low-pass through band-pass to high-pass</td></tr>
+<tr><td>Ladder LP12, LP24, BP12, HP24</td><td>A ladder design that saturates and thins out as resonance rises, for a classic analogue character</td></tr>
+<tr><td>Comb +, Comb -</td><td>A very short tuned delay. CUTOFF sets its pitch, RES how long it rings, MORPH how quickly the ring loses its brightness. With KEY TRK at +100 % it becomes a plucked string</td></tr>
+<tr><td>Formant</td><td>Vowel sounds. MORPH moves through the vowels</td></tr>
+<tr><td>Phaser</td><td>A set of moving notches. MORPH sets their spread</td></tr>
+</tbody></table>
+<p><strong>Routing.</strong> Each source chooses its filter with F1 / F2. The <strong>PAR / SER</strong> knob in the AMP panel decides what happens after filter 1: at 100 % (series) filter 1's output goes into filter 2; at 0 % (parallel) it goes straight to the amp and the two filters work side by side. A filter that is switched off passes sound through unchanged.</p>
+<h2 id="amp">Amp</h2>
+<table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody>
+<tr><td>LEVEL</td><td>Volume of each voice. Envelope 1 always controls it</td></tr>
+<tr><td>PAN</td><td>Stereo position of each voice. Modulate it with KEY or RANDOM to spread notes across the stereo field</td></tr>
+<tr><td>VELOCITY</td><td>How much playing harder makes a note louder. 0 % plays every note at full level</td></tr>
+<tr><td>PAR / SER</td><td>Filter routing, described above</td></tr>
+</tbody></table>
+<h2 id="envelopes">Envelopes</h2>
+<p>Four envelopes. Click a tab to edit one; <strong>ENV 1 is the amp envelope</strong> and always shapes the volume of a note. The others do nothing until you connect them to a knob.</p>
+<table><thead><tr><th>Stage</th><th>What it does</th></tr></thead><tbody>
+<tr><td>DELAY</td><td>Wait before the envelope starts</td></tr>
+<tr><td>ATTACK</td><td>Time to rise to full</td></tr>
+<tr><td>HOLD</td><td>Time to stay at full</td></tr>
+<tr><td>DECAY</td><td>Time to fall to the sustain level</td></tr>
+<tr><td>SUSTAIN</td><td>Level held while the key is down</td></tr>
+<tr><td>RELEASE</td><td>Time to fall to nothing after the key is let go</td></tr>
+</tbody></table>
+<p>In the picture, drag the points to set attack, decay and sustain, and release. Drag the small handles in the middle of the attack, decay and release segments to bend them: one way gives a fast start and slow finish, the other the opposite. Double-click a handle for a straight line.</p>
+<h2 id="lfos">LFOs</h2>
+<p>Four LFOs. Click a tab to edit one.</p>
+<table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody>
+<tr><td>TYPE</td><td><strong>Shape</strong> plays the shape drawn in the editor. <strong>Sample &amp; Hold</strong> jumps to a new random value each cycle. <strong>Smooth Random</strong> drifts between random values</td></tr>
+<tr><td>SYNC</td><td>On: the rate is a note length that follows the host's tempo. Off: the rate is in Hz, up to 100 Hz</td></tr>
+<tr><td>RATE</td><td>8 bars down to 1/64, with dotted (D) and triplet (T) lengths, or 0.01 to 100 Hz</td></tr>
+<tr><td>MODE</td><td><strong>Trigger</strong> restarts on every note, separately for each voice. <strong>Free</strong> runs on regardless of the notes, the same for all voices. <strong>One Shot</strong> plays the shape once per note and stops, like an extra envelope</td></tr>
+<tr><td>PHASE</td><td>Where in the shape the LFO starts</td></tr>
+<tr><td>DELAY</td><td>Wait before it starts</td></tr>
+<tr><td>FADE IN</td><td>Time over which it grows to full depth. Use this for vibrato that arrives late</td></tr>
+<tr><td>SMOOTH</td><td>Rounds off the corners and steps</td></tr>
+</tbody></table>
+<p><strong>Drawing a shape.</strong> Drag the points. Drag the line between two points to bend it. Double-click empty space to add a point, double-click a point to remove it. Hold Shift to snap to the grid. <strong>SHAPES</strong> replaces the drawing with a ready-made one: sine, triangle, ramps, square, decay, swell, pump, stairs, random steps and gates.</p>
+<p>A shape that goes from top to bottom in One Shot mode is a second envelope with any curve you like. The "Pump" shape synced to 1/4 on LEVEL gives a sidechain-style duck.</p>
+<h2 id="modulation">Modulation</h2>
+<p>Modulation means something other than your hand turns a knob. Every knob with a ring can be modulated, by any number of sources.</p>
+<h3 id="sources">Sources</h3>
+<table><thead><tr><th>Chip</th><th>What it is</th></tr></thead><tbody>
+<tr><td>ENV 1 to 4</td><td>The envelopes</td></tr>
+<tr><td>LFO 1 to 4</td><td>The LFOs</td></tr>
+<tr><td>MACRO 1 to 4</td><td>The macro knobs</td></tr>
+<tr><td>VELOCITY</td><td>How hard the key was hit</td></tr>
+<tr><td>KEY</td><td>Which key: low keys pull one way, high keys the other, around C3</td></tr>
+<tr><td>WHEEL</td><td>The modulation wheel</td></tr>
+<tr><td>AFTERTOUCH</td><td>Pressure on the key, channel or polyphonic</td></tr>
+<tr><td>BEND</td><td>The pitch bend wheel, as a modulation source (it still bends the pitch as well)</td></tr>
+<tr><td>RANDOM</td><td>A new random value for each note</td></tr>
+<tr><td>SLIDE</td><td>MPE slide (the Y axis of an MPE controller; MIDI controller 74)</td></tr>
+</tbody></table>
+<h3 id="making-and-changing-a-route">Making and changing a route</h3>
+<ul><li><strong>Connect</strong>: drag a chip onto a knob. Or right-click the knob &gt; Add modulation. A new route starts at a moderate depth, so you hear it at once.</li><li><strong>Depth</strong>: drag the coloured dot under the knob, up for positive, down for negative. The arc around the knob shows the range the modulation covers.</li><li><strong>Remove</strong>: double-click the dot, or right-click the knob, pick the route, Remove.</li><li><strong>Bipolar</strong>: right-click the knob, pick the route, Bipolar. A bipolar route swings both ways around where the knob is set; otherwise it moves one way from there. LFOs, KEY and BEND start out bipolar.</li><li><strong>Scaled by</strong>: right-click the knob, pick the route, Scaled by. A second source controls the depth of the first. "LFO 1 scaled by WHEEL" is vibrato you bring in with the modulation wheel; "ENV 2 scaled by VELOCITY" is a filter sweep that opens further the harder you play.</li></ul>
+<p>Clicking an ENV or LFO chip also brings that envelope or LFO to the front for editing.</p>
+<h3 id="the-matrix-page">The MATRIX page</h3>
+<p>Every route in the sound is listed here with its source, scaling source, destination and amount, and can be changed in place. <strong>ADD ROUTE</strong> makes a new one from menus instead of by dragging, which is the quickest way to reach a control on another page. A sound can have up to 64 routes.</p>
+<h2 id="macros">Macros</h2>
+<p>The four macro knobs do nothing by themselves. Drag a macro's chip onto any number of knobs and it controls all of them, each by its own amount, so one gesture changes the whole character of a sound. Double-click a macro's name to rename it.</p>
+<p>Macros are the best thing to automate in a host or to assign to a hardware controller, because they are the same four parameters in every preset.</p>
+<h2 id="arpeggiator">Arpeggiator</h2>
+<p>Switch it on with the power button in the ARP panel, hold a chord, and it plays the notes one at a time in step with the host's tempo.</p>
+<table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody>
+<tr><td>MODE</td><td>Up, Down, Up / Down, Down / Up, Random, As Played (the order you pressed the keys), Chord (all notes together, repeated)</td></tr>
+<tr><td>RATE</td><td>Step length, 8 bars to 1/64, with dotted and triplet lengths</td></tr>
+<tr><td>OCTAVES</td><td>Repeats the pattern over 1 to 4 octaves</td></tr>
+<tr><td>GATE</td><td>Length of each note as a share of the step. Short is plucky, 100 % is legato</td></tr>
+<tr><td>SWING</td><td>Delays every second step</td></tr>
+<tr><td>HOLD</td><td>Keeps playing after you let go, until you play a new chord. The sustain pedal does the same</td></tr>
+</tbody></table>
+<p>While the host is playing, the steps lock to its beat grid, so the pattern stays in time wherever you come in. While it is stopped, the pattern starts the moment you play, at the host's tempo.</p>
+<h2 id="effects">Effects</h2>
+<p>The EFFECTS page shows eleven effects. Sound runs through them from top to bottom. Each strip has a power button; <strong>drag a strip by its left edge to change the order.</strong> Effect knobs can be modulated like any other, using the MODULATORS bar at the top of the page. The effects are shared by all notes, so sources that belong to a single note (envelopes, velocity) are taken from the most recent note.</p>
+<table><thead><tr><th>Effect</th><th>What it does and its controls</th></tr></thead><tbody>
+<tr><td><strong>Distortion</strong></td><td>Nine kinds: Soft Clip, Hard Clip, Tube, Tape, Wavefold, Sine Fold, Rectify, Bitcrush, Downsample. DRIVE sets the amount, TONE darkens the result, MIX blends, LEVEL makes up the volume</td></tr>
+<tr><td><strong>Filter</strong></td><td>A third filter, after the voices have been mixed, with the same eighteen types. Sweeping this one moves the whole chord at once</td></tr>
+<tr><td><strong>Hyper</strong></td><td>A unison-style thickener: VOICES copies, spread by DETUNE and moving at RATE. DIMENSION adds a wide stereo doubling</td></tr>
+<tr><td><strong>Chorus</strong></td><td>RATE, DEPTH, DELAY, FEEDBACK, MIX</td></tr>
+<tr><td><strong>Flanger</strong></td><td>RATE, DEPTH, FEEDBACK (negative values give a hollower tone), STEREO, MIX</td></tr>
+<tr><td><strong>Phaser</strong></td><td>RATE, DEPTH, FREQ (centre of the sweep), FEEDBACK, STEREO, MIX</td></tr>
+<tr><td><strong>Delay</strong></td><td>SYNC switches TIME between note lengths and milliseconds. FEEDBACK sets the number of repeats. MODE: Stereo, Ping Pong, Wide. LOW CUT and HIGH CUT thin and darken the repeats</td></tr>
+<tr><td><strong>Reverb</strong></td><td>SIZE, DECAY (up to 30 s), PRE-DELAY, DAMPING (how quickly the highs die), LOW CUT, HIGH CUT, MOD (slow movement inside the tail), MIX</td></tr>
+<tr><td><strong>EQ</strong></td><td>Low shelf, a mid band with Q, and high shelf, each ±18 dB</td></tr>
+<tr><td><strong>Compressor</strong></td><td>THRESHOLD, RATIO, ATTACK, RELEASE, MAKEUP, MIX</td></tr>
+<tr><td><strong>Multiband</strong></td><td>A three-band compressor that both lifts quiet detail (UPWARD) and holds down peaks (DOWNWARD). DEPTH is the overall amount, TIME the speed, LOW / MID / HIGH set the level of each band, OUTPUT the level after it. This is the dense, bright, "everything forward" sound; start with DEPTH around 30 %</td></tr>
+</tbody></table>
+<p>After the effects comes the <strong>MASTER</strong> volume and then a <strong>limiter</strong> that stops the output from clipping. A thin red line under the meter grows from the right while the limiter is holding the level down. The limiter can be switched off on the MATRIX page.</p>
+<h2 id="voices-and-global-settings">Voices and global settings</h2>
+<p>In the strip at the bottom left:</p>
+<table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody>
+<tr><td>MODE</td><td><strong>Poly</strong> plays chords. <strong>Mono</strong> plays one note at a time and restarts the envelopes on every note. <strong>Legato</strong> plays one note at a time and, when notes overlap, slides to the new one without restarting the envelopes</td></tr>
+<tr><td>VOICES</td><td>The most notes that can sound at once in Poly mode, 1 to 32. When more are played, a note that is already dying away makes room, or else the oldest one</td></tr>
+<tr><td>GLIDE</td><td>Time to slide from one note's pitch to the next</td></tr>
+<tr><td>LEGATO</td><td>Glide only between overlapping notes</td></tr>
+<tr><td>BEND -, BEND +</td><td>Pitch bend range down and up, in semitones</td></tr>
+</tbody></table>
+<p>In the GLOBAL panel on the MATRIX page:</p>
+<table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody>
+<tr><td>QUALITY</td><td>Oversampling of the voices: 1x, 2x or 4x. Higher is cleaner in the top octaves, especially with FM, sync and filter drive, and costs proportionally more processing</td></tr>
+<tr><td>LIMITER</td><td>The output limiter</td></tr>
+<tr><td>TUNE</td><td>Master tuning, ±100 cents</td></tr>
+<tr><td>TRANSPOSE</td><td>±24 semitones</td></tr>
+<tr><td>MPE</td><td>Switch on for MPE controllers: every note then has its own pitch bend, pressure (the AFTERTOUCH source) and slide (the SLIDE source)</td></tr>
+<tr><td>MPE BEND</td><td>Per-note bend range. 48 is what most MPE controllers send by default</td></tr>
+</tbody></table>
+<p>These are saved with each preset, except the two MPE settings: they describe the controller you are playing, so they stay as you set them while you change presets, and are saved with your project. <strong>PATCH</strong> on the same page holds the preset's author and notes; the notes are shown in the browser.</p>
+<h2 id="presets">Presets</h2>
+<p>Click the preset name to open the browser. Categories are on the left, presets in the middle, and details of the selected one on the right: what it is made of, which effects are on, and its notes. Type in the search box to filter by name, category or author. Clicking a preset loads it at once so you can play it; double-click or Esc closes the browser. The arrows on either side of the name step through all presets without opening the browser.</p>
+<p>An asterisk after the name in the top bar means the sound has been changed since it was loaded or saved.</p>
+<p><strong>Saving.</strong> Click SAVE, give the sound a name and a category (pick one from the list or type a new one), and press Return. Your presets are marked USER in the browser. Saving a changed factory preset under its own name does not replace the original: both are listed.</p>
+<p><strong>Deleting.</strong> Select one of your own presets in the browser and click DELETE, then confirm. It goes to the Trash. Factory presets cannot be deleted.</p>
+<p><strong>Sharing.</strong> A preset is one small file ending in <code>.solpreset</code>. <code>•••</code> &gt; Export preset writes one anywhere you like; <code>•••</code> &gt; Import preset or dropping the file onto the window loads one. SHOW FILE in the browser reveals a preset of yours in the Finder. A preset contains every setting, its modulation routes and LFO shapes, and any wavetables you imported for it. It does not contain samples of your own: send those along with it.</p>
+<p><strong>In a host.</strong> The host saves the complete state of every Soliton in the project, including sounds you never saved as presets. Nothing is lost if a preset is later renamed or deleted.</p>
+<h2 id="automation-and-midi">Automation and MIDI</h2>
+<p>Almost every control can be automated by the host; the parameters carry the names you see in the window ("Filter 1 Cutoff", "Osc A Position"). A few settings that cannot change smoothly while a note sounds are left out: oscillator kind, polyphony, bend range, quality and MPE.</p>
+<p>Soliton responds to:</p>
+<table><thead><tr><th>MIDI</th><th>Effect</th></tr></thead><tbody>
+<tr><td>Notes and velocity</td><td>Play; velocity is also a modulation source</td></tr>
+<tr><td>Pitch bend</td><td>Bends by the BEND range; also the BEND source</td></tr>
+<tr><td>Modulation wheel (CC 1)</td><td>The WHEEL source</td></tr>
+<tr><td>Channel and polyphonic aftertouch</td><td>The AFTERTOUCH source</td></tr>
+<tr><td>Sustain pedal (CC 64)</td><td>Holds notes; holds the arpeggio</td></tr>
+<tr><td>CC 74</td><td>The SLIDE source</td></tr>
+<tr><td>All notes off, all sound off (CC 123, CC 120)</td><td>Stop</td></tr>
+</tbody></table>
+<p>The wheel, aftertouch and slide do nothing until a preset uses them as a modulation source.</p>
+<h3 id="midi-learn">MIDI learn</h3>
+<p>Any control can follow a knob, fader or button on a MIDI controller:</p>
+<ol><li>Right-click the control and choose <strong>Learn MIDI controller</strong>. A yellow frame appears around it.</li><li>Move the knob or fader on your controller. The frame goes, and a note at the bottom of the window says which controller number now moves the control.</li></ol>
+<p>Knobs and faders sweep the whole range of the control. A switch goes on in the upper half of the controller's travel, and a list is spread evenly across it.</p>
+<ul><li>Right-click &gt; <strong>Learn a different MIDI controller</strong> replaces the assignment, and <strong>Forget MIDI controller</strong> removes it. The control's tooltip shows the controller it follows.</li><li><code>•••</code> &gt; <strong>MIDI controllers</strong> lists every assignment, and can forget one or all of them.</li><li>Learning gives up by itself after 30 seconds if nothing moves. Right-click &gt; Stop learning ends it sooner (as does Esc in the standalone application).</li></ul>
+<p>Good to know:</p>
+<ul><li>Assignments describe your controller, not a sound. They stay when you change presets, they apply to every Soliton in every project, and they are kept in the settings file (<a href="#files-and-folders">Files and folders</a>), not in presets or projects.</li><li>One controller moves one control, and one control follows one controller. Teaching a controller something new takes it away from the control it moved before.</li><li>A controller that has been learned does only that: teach the modulation wheel (CC 1) to a knob and it is no longer the WHEEL source until you forget it.</li><li>The sustain pedal (CC 64), bank select, data entry and the channel mode messages cannot be learned. While MPE is on, CC 74 stays the SLIDE source.</li><li>The host is told about every move, so a host that is recording automation records it, and one move of the controller is one step for <a href="#undo-and-redo">undo</a>.</li><li>The plug-in has to receive the controller. In most hosts that means the track is selected or armed for recording.</li></ul>
+<p>Your host's own controller assignment does the same job per project instead; where the host offers it, it is under <strong>Host</strong> in a control's right-click menu.</p>
+<p><code>•••</code> &gt; Stop all notes silences everything, should a note ever hang.</p>
+<h2 id="the-standalone-application">The standalone application</h2>
+<p>Soliton.app plays without a host. Click <strong>Options</strong> in its title bar and choose Audio/MIDI Settings to pick the audio output, the sample rate and buffer size, and to switch on your MIDI keyboard. The same menu can save and reload the complete state of the application.</p>
+<p>The standalone application has no transport, so tempo-synced LFOs, delays and the arpeggiator run at 120 beats per minute.</p>
+<p>Cmd-Z and Shift-Cmd-Z undo and redo, as the arrows in the top bar do.</p>
+<h2 id="keeping-the-processor-load-down">Keeping the processor load down</h2>
+<p>The top bar shows the load. What costs most, in order:</p>
+<ol><li><strong>Unison times polyphony.</strong> A chord of 6 notes with 16 unison voices on two oscillators is 192 oscillators. Unison of 5 to 7 is usually as wide as 16.</li><li><strong>QUALITY.</strong> 4x costs twice as much as 2x. Use 4x where you can hear the difference.</li><li><strong>Long releases and long reverbs</strong> keep voices and tails alive. Lower VOICES to cap it.</li><li><strong>Granular</strong> with very high DENSITY and long SIZE.</li></ol>
+<p>Effects cost little and only once per instance, however many notes are played.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<p><strong>Logic, GarageBand or MainStage does not list Soliton.</strong> Quit and reopen the host; Audio Units are scanned at start. If it is still missing, open Logic's Settings &gt; Plug-in Manager, find Soliton under Chieng and press Reset &amp; Rescan Selection. Restarting the Mac clears the system's Audio Unit cache, which fixes most remaining cases.</p>
+<p><strong>The installer or the application will not open ("unidentified developer").</strong> That copy was not signed and notarized with an Apple Developer ID. Right-click it and choose Open, or allow it under System Settings &gt; Privacy &amp; Security.</p>
+<p><strong>A host other than Logic does not find it.</strong> Check the host scans the standard folders in the table under <a href="#installing">Installing</a>, and run its plug-in rescan.</p>
+<p><strong>An oscillator is silent and its name is red.</strong> The sample it uses is no longer where it was. Click the name and load it again from its new place.</p>
+<p><strong>No sound in the standalone application.</strong> Options &gt; Audio/MIDI Settings: check the output device, and that your keyboard is ticked under MIDI inputs.</p>
+<p><strong>Clicks at the start of notes.</strong> ATTACK at zero starts a wave at full level. Raise it to a millisecond or two, or set the oscillator's RANDOM phase to 0 % and PHASE to 0° so every note starts at a zero crossing.</p>
+<p><strong>It distorts.</strong> Lower MASTER, or the LEVEL of the oscillators. The red line under the meter shows the limiter working. Limiting a little is harmless; limiting a lot sounds squashed.</p>
+<p><strong>A knob moves by itself, or a MIDI controller moves the wrong control.</strong> The controller has been taught to it. <code>•••</code> &gt; MIDI controllers shows what is assigned; choose Forget there, or right-click the control.</p>
+<p><strong>A preset sounds different on another computer.</strong> It uses a sample of yours that is missing there. Presets that use only built-in sounds and imported wavetables are self-contained.</p>
+<p><strong>My presets saved in GarageBand do not show up elsewhere.</strong> GarageBand runs plug-ins in a restricted environment and may keep their files in its own container instead of your Music folder. Export the preset from the <code>•••</code> menu and import it in the other host.</p>
+<h2 id="files-and-folders">Files and folders</h2>
+<table><thead><tr><th>What</th><th>Where</th></tr></thead><tbody>
+<tr><td>Your presets</td><td><code>~/Music/Soliton/Presets</code>, one folder per category</td></tr>
+<tr><td>Your wavetables</td><td><code>~/Music/Soliton/Wavetables</code></td></tr>
+<tr><td>Your samples</td><td><code>~/Music/Soliton/Samples</code></td></tr>
+<tr><td>Window size, author name and MIDI controller assignments</td><td><code>~/Library/Application Support/Soliton/Settings.json</code></td></tr>
+</tbody></table>
+<p>The folders are made the first time they are needed. Anything you put into them by hand shows up in the lists: preset files in the browser (a file placed directly in <code>Presets</code> appears under User), audio files in the oscillators' User menus (wavetables saved from the wavetable editor are put in <code>Wavetables</code> for you). <code>•••</code> &gt; Open preset folder, and Open wavetable folder / Open sample folder in an oscillator's list, take you there.</p>
+<p>Back these folders up with the rest of your music. Removing or reinstalling Soliton does not touch them.</p>
+<h2 id="acknowledgements">Acknowledgements</h2>
+<p>Soliton is built with JUCE and uses the Inter typeface and the VST 3, Audio Unit and CLAP plug-in SDKs. <code>•••</code> &gt; Licences shows the licences of these and of the other third-party software inside Soliton.</p>
+<p>VST is a registered trademark of Steinberg Media Technologies GmbH. Audio Units, Logic Pro, GarageBand and MainStage are trademarks of Apple Inc. All other product names belong to their owners and are mentioned only to say what Soliton works with.</p>
+</main>
+</body>
+</html>
